@@ -1,0 +1,9 @@
+*.img
+*.iso
+*.7z
+*.7z.*
+*.zip
+*.tar.gz
+*.log
+Thumbs.db
+.DS_Store
