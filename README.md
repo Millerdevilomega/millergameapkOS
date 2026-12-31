@@ -26,9 +26,13 @@
 
 ## Vistas previas del sistema
 
+| Menú de consolas (`es-theme-millergameapk`) | 3 Tiendas de Ports en español |
+| :---: | :---: |
+| <img src="assets/preview_menu.jpg" width="380"> | <img src="assets/preview_stores.jpg" width="380"> |
+
 | Arranque (`logo.bmp`) | Carga animada (`loading.mp4`) | Apagado (`shutdown.jpg`) | Batería baja (`low_battery.bmp`) |
 | :---: | :---: | :---: | :---: |
-| <img src="assets/boot.jpg" width="200"> | <img src="assets/loading.gif" width="200"> | <img src="assets/shutdown.jpg" width="200"> | <img src="assets/low_battery.jpg" width="200"> |
+| <img src="assets/boot.jpg" width="190"> | <img src="assets/loading.gif" width="190"> | <img src="assets/shutdown.jpg" width="190"> | <img src="assets/low_battery.jpg" width="190"> |
 
 ---
 
