@@ -36,6 +36,19 @@
 
 ---
 
+## Modelos de consolas compatibles (`SELECT MODEL.bat`)
+
+Gracias a `SELECT MODEL.bat` (Windows), `SELECT MODEL MAC_OSX.sh` (macOS) y `DTB SELECTOR.apk` (Android) incluidos en la partición `BOOT`, **`millergameapkOS`** es compatible con **más de 50 placas y paneles** de la familia RK3326:
+
+| Familia | Modelos y placas compatibles |
+| :--- | :--- |
+| **R36S / Originales** | **R36S** (V12 Panel 0 y 4, V21, V22, V30, Y02), **R36S Plus** (V20), **R36XX** (V21), **RK3326-D3** |
+| **Serie H / Pro Max** | **R36H** (V20, V21), **R36H Pro Max** (V20), **R40 Pro Max** (V12), **R45H** (V11, V20, V22), **R46H** (V20, V22), **R50H** (V11), **R50S** (V30) |
+| **Clones R36S / K36** | **R36S-V12 Clones** (Variantes 1, 2 y 3 — Paneles 1, 3, 8 y A), **G80C-MB V1.1** (Panel 8 y 9), **G80CA-MB V1.2 / V1.3** (Panel 8 y 9) |
+| **Placas SoySauce** | **Y3506** (`V03`, `V04`, `V05` — revisiones 2024 y 2025) |
+
+---
+
 ## Instalación (Rufus + Primer Arranque)
 
 ### 1. Descarga y descomprime la imagen
