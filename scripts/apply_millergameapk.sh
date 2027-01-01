@@ -91,10 +91,16 @@ for pdir in /roms/ports/portversehub /roms2/ports/portversehub; do
   fi
 done
 
-# 5. Activar ZRAM zstd (640 MB) y cache persistente de shaders (millergameapkOS v1.1)
+# 5. Activar ZRAM zstd (640 MB) y cache persistente de shaders (millergameapkOS v1.1/v2.0)
 PERF_SH="$(cd "$(dirname "$0")" && pwd)/millergameapk_perf.sh"
 if [ -f "$PERF_SH" ]; then
   bash "$PERF_SH" boot_init || true
+fi
+
+# 6. Aplicar perfiles pre-calibrados de emuladores para RK3326 (RetroArch, PPSSPP, Flycast)
+EMU_SH="$(cd "$(dirname "$0")" && pwd)/millergameapk_emulators.sh"
+if [ -f "$EMU_SH" ]; then
+  bash "$EMU_SH" apply_profiles || true
 fi
 
 sync
