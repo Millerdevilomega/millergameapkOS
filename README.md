@@ -11,16 +11,14 @@
 
 ---
 
-## Qué incluye `millergameapkOS` v1.0
+## Qué incluye `millergameapkOS` v2.0
 
 - **Identidad visual propia (`millergameapkOS`):** pantallas de arranque (`logo.bmp` en todas las resoluciones), carga animada (`loading.mp4` / `loading.gif`), apagado (`shutdown.jpg`) y batería baja (`low_battery.bmp`).
-- **Tema exclusivo `es-theme-millergameapk` activo por defecto:** interfaz en español tipo cartelera 4×2 con iconos y fondos personalizados por consola, reproducción automática de videos y barra superior compatible con el ícono de Wi-Fi.
-- **3 tiendas de Ports preconfiguradas en español:**
-  - **R36S Ports Store** (con motor `LÖVE 11.5` integrado, idioma `es` y lanzamiento directo de juegos).
-  - **Portverse Hub** (configurado en español).
-  - **OldBits Hub**.
-- **Hotkeys mejorados (`ogage`)** y **Centro de Control `millergameapkOS`** en la sección de herramientas.
-- **Sistema 100% limpio desde el primer arranque:** sin juegos de ejemplo preinstalados, música ambiental incluida y soporte intacto para **`SELECT MODEL.bat`** y todos los paneles DTB de R36S.
+- **Motor de Rendimiento para Ports:** **ZRAM `zstd` (640 MB)** automático al arrancar (sin swap en microSD), **Modo TURBO PORTS** (CPU + GPU Mali-G31 + Bus `DMC`) y **caché persistente de shaders**.
+- **Emuladores pre-calibrados para RK3326 (640×480):** **RetroArch** en español con video multihilo y **Auto-Guardar** en 1 clic, **PPSSPP** (`1x` + `Auto-Frameskip 1`) y **Flycast** optimizados de fábrica.
+- **Tema exclusivo `es-theme-millergameapk` activo por defecto** + **3 tiendas de Ports en español** (**R36S Ports Store** con `LÖVE 11.5` y lanzamiento directo, **Portverse Hub** y **OldBits Hub**) + **Moonlight New** limpio preinstalado.
+- **Doctor del Sistema y Cero Fricción:** chequeo de salud/velocidad de microSD, botón **Restaurar Sistema y Controles sin borrar partidas**, guía rápida de atajos, `LEEME_PANTALLA_NEGRA.txt` en `BOOT` y exportador de diagnóstico para soporte.
+- **Actualizador Dual Seguro (OTA GitHub + Offline `EASYROMS/updates/`):** actualiza scripts/tema con *rollback* automático sin tocar jamás `BOOT`, `.dtb` ni tus partidas, + **USB-Tethering Android y sincronización de reloj NTP**.
 
 ---
 
