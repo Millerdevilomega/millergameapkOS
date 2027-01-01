@@ -91,5 +91,11 @@ for pdir in /roms/ports/portversehub /roms2/ports/portversehub; do
   fi
 done
 
+# 5. Activar ZRAM zstd (640 MB) y cache persistente de shaders (millergameapkOS v1.1)
+PERF_SH="$(cd "$(dirname "$0")" && pwd)/millergameapk_perf.sh"
+if [ -f "$PERF_SH" ]; then
+  bash "$PERF_SH" boot_init || true
+fi
+
 sync
 echo "[OK] Sistema MILLERGAMEAPK configurado."
