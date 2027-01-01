@@ -12,6 +12,9 @@ EMU_SH="$SYS_DIR/millergameapk_emulators.sh"
 UPD_SH="$SYS_DIR/millergameapk_updater.sh"
 
 export TERM=linux
+if [ -f "$SYS_DIR/millergameapk_dialogrc" ]; then
+  export DIALOGRC="$SYS_DIR/millergameapk_dialogrc"
+fi
 if [ -e "$CURR_TTY" ]; then
   sudo chmod 666 "$CURR_TTY" 2>/dev/null || true
 fi
@@ -53,25 +56,41 @@ quick_junk_clean() {
   $DIALOG --title "Limpieza Rapida" --msgbox "Archivos basura y caches temporales eliminados con exito." 7 54
 }
 
+toggle_bgmusic() {
+  if [ -d /roms/bgmusic ] && [ -n "$(ls -A /roms/bgmusic/*.mp3 2>/dev/null)" ]; then
+    mkdir -p /roms/bgmusic_off
+    mv /roms/bgmusic/*.mp3 /roms/bgmusic_off/ 2>/dev/null || true
+    killall mpg123 ogg123 2>/dev/null || true
+    $DIALOG --title "Musica de Fondo" --msgbox "Musica de fondo: SILENCIADA.\n(Tus cumbias siguen guardadas en bgmusic_off y puedes reactivarlas aqui mismo)." 8 56
+  elif [ -d /roms/bgmusic_off ] && [ -n "$(ls -A /roms/bgmusic_off/*.mp3 2>/dev/null)" ]; then
+    mkdir -p /roms/bgmusic
+    mv /roms/bgmusic_off/*.mp3 /roms/bgmusic/ 2>/dev/null || true
+    $DIALOG --title "Musica de Fondo" --msgbox "Musica de fondo: ACTIVADA (Cumbias).\nReinicia EmulationStation para escucharlas." 8 54
+  else
+    $DIALOG --title "Musica de Fondo" --msgbox "No se encontraron pistas .mp3 en /roms/bgmusic." 6 52
+  fi
+}
+
 while true; do
   CHOICE=$($DIALOG --clear --backtitle "millergameapkOS v2.0 - Centro de Control R36S" \
     --title " CENTRO DE CONTROL MILLERGAMEAPK OS v2.0 " \
-    --menu "Usa la cruceta y A para elegir una opcion:" 22 62 15 \
+    --menu "Usa la cruceta y A para elegir una opcion:" 22 62 16 \
     "1" "Modo TURBO PORTS (CPU+GPU+DMC al maximo + ZRAM)" \
     "2" "Modo EQUILIBRADO (Bateria y temperatura fresca)" \
     "3" "Actualizar millergameapkOS (OTA GitHub / Offline)" \
     "4" "Conectar Internet por USB (Android) + Reloj NTP" \
     "5" "Auto-Guardar Partidas RetroArch (Activar/Desact.)" \
-    "6" "Guia Rapida de Atajos (Guardar, Salir, Apagar)" \
-    "7" "Chequeo de Salud y Velocidad de microSD" \
-    "8" "Diagnostico en Vivo (Temp, RAM, ZRAM, Runtimes)" \
-    "9" "Exportar Diagnostico para Soporte (Telegram)" \
-    "10" "Restaurar Sistema y Controles (SIN borrar partidas)" \
-    "11" "Respaldo Rapido de Partidas (Saves)" \
-    "12" "Limpieza Rapida de Basura y Caches" \
-    "13" "Limpieza Profunda del Sistema (Conserva Espanol)" \
-    "14" "Probador de Joysticks (Analog Tester)" \
-    "15" "Reiniciar EmulationStation" \
+    "6" "Musica de Fondo (Activar Cumbias / Silencio)" \
+    "7" "Guia Rapida de Atajos (Guardar, Salir, Apagar)" \
+    "8" "Chequeo de Salud y Velocidad de microSD" \
+    "9" "Diagnostico en Vivo (Temp, RAM, ZRAM, Runtimes)" \
+    "10" "Exportar Diagnostico para Soporte (Telegram)" \
+    "11" "Restaurar Sistema y Controles (SIN borrar partidas)" \
+    "12" "Respaldo Rapido de Partidas (Saves)" \
+    "13" "Limpieza Rapida de Basura y Caches" \
+    "14" "Limpieza Profunda del Sistema (Conserva Espanol)" \
+    "15" "Probador de Joysticks (Analog Tester)" \
+    "16" "Reiniciar EmulationStation" \
     "0" "Salir al Menu Principal" \
     3>&1 1>&2 2>&3)
 
@@ -106,22 +125,23 @@ while true; do
       OUT="$(sudo bash "$EMU_SH" toggle_autosave 2>&1)"
       $DIALOG --title "Auto-Guardar RetroArch" --msgbox "$OUT\n\nCuando esta ACTIVADO, RetroArch guarda y carga automaticamente tu partida al salir y volver a entrar." 10 56
       ;;
-    6)
+    6) toggle_bgmusic ;;
+    7)
       OUT="$(bash "$DOC_SH" welcome_guide 2>&1)"
       $DIALOG --title "Guia Rapida de Atajos" --msgbox "$OUT" 16 60
       ;;
-    7)
+    8)
       $DIALOG --infobox "Midiendo velocidad y salud de tu microSD (8 MB)...\nEspera unos segundos..." 5 54
       OUT="$(sudo bash "$DOC_SH" sd_health 2>&1)"
       $DIALOG --title "Salud de microSD" --msgbox "$OUT" 14 60
       ;;
-    8) show_perf_diag ;;
-    9)
+    9) show_perf_diag ;;
+    10)
       $DIALOG --infobox "Generando reporte de diagnostico en EASYROMS..." 4 54
       OUT="$(sudo bash "$DOC_SH" export_diag 2>&1)"
       $DIALOG --title "Diagnostico Exportado" --msgbox "$OUT" 10 58
       ;;
-    10)
+    11)
       if $DIALOG --title "Confirmar Restauracion Segura" --yesno "Se restaurara el tema, idioma espanol, hotkeys y modo equilibrado.\n\nTus juegos, partidas guardadas y BIOS NO se borran.\n\nDeseas continuar?" 10 58; then
         clear
         sudo bash "$DOC_SH" restore_safe
@@ -129,15 +149,15 @@ while true; do
         read -n 1 -s -r -p "Presiona cualquier boton para volver..."
       fi
       ;;
-    11) backup_saves ;;
-    12) quick_junk_clean ;;
-    13)
+    12) backup_saves ;;
+    13) quick_junk_clean ;;
+    14)
       clear
       sudo bash "$SYS_DIR/dArkOSen_cleanup_es.sh"
       echo ""
       read -n 1 -s -r -p "Presiona cualquier boton para volver..."
       ;;
-    14)
+    15)
       TESTER="/roms/ports/r36sportsbrstore/tools/R36S_Analog_Tester.sh"
       if [ -f "$TESTER" ]; then
         bash "$TESTER"
@@ -145,7 +165,7 @@ while true; do
         $DIALOG --msgbox "No se encontro R36S_Analog_Tester.sh en ports." 6 52
       fi
       ;;
-    15)
+    16)
       $DIALOG --infobox "Reiniciando EmulationStation..." 4 40
       sleep 1
       sudo systemctl restart emulationstation 2>/dev/null || killall emulationstation 2>/dev/null

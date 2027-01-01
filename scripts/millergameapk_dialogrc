@@ -1,0 +1,35 @@
+# ==============================================================================
+# millergameapkOS v2.0 — Tema visual DIALOGRC (Carbon Oscuro + Rojo Carmesi)
+# Reemplaza el clasico menu azul generico de Linux/ArkOS
+# ==============================================================================
+use_shadow = OFF
+use_colors = ON
+
+screen_color = (WHITE,BLACK,OFF)
+dialog_color = (WHITE,BLACK,OFF)
+title_color = (RED,BLACK,ON)
+border_color = (RED,BLACK,ON)
+border2_color = (RED,BLACK,OFF)
+
+button_active_color = (WHITE,RED,ON)
+button_inactive_color = (WHITE,BLACK,OFF)
+button_key_active_color = (WHITE,RED,ON)
+button_key_inactive_color = (RED,BLACK,ON)
+button_label_active_color = (WHITE,RED,ON)
+button_label_inactive_color = (WHITE,BLACK,OFF)
+
+menubox_color = (WHITE,BLACK,OFF)
+menubox_border_color = (RED,BLACK,OFF)
+menubox_border2_color = (RED,BLACK,OFF)
+
+item_color = (WHITE,BLACK,OFF)
+item_selected_color = (WHITE,RED,ON)
+tag_color = (RED,BLACK,ON)
+tag_selected_color = (WHITE,RED,ON)
+tag_key_color = (RED,BLACK,ON)
+tag_key_selected_color = (WHITE,RED,ON)
+
+gauge_color = (WHITE,RED,ON)
+uarrow_color = (RED,BLACK,ON)
+darrow_color = (RED,BLACK,ON)
+position_indicator_color = (RED,BLACK,ON)
