@@ -6,10 +6,55 @@
 CURR_TTY="/dev/tty1"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SYS_DIR="$SCRIPT_DIR/millergameapk_sys"
+HUB_DIR="$SCRIPT_DIR/millergameapk_hub"
 PERF_SH="$SYS_DIR/millergameapk_perf.sh"
 DOC_SH="$SYS_DIR/millergameapk_doctor.sh"
 EMU_SH="$SYS_DIR/millergameapk_emulators.sh"
 UPD_SH="$SYS_DIR/millergameapk_updater.sh"
+
+# ==============================================================================
+# Modo Grafico 60 FPS (LOVE 11.5) — igual que R36S Ports Store / Portverse Hub
+# Si LOVE 11.5 esta disponible, abre la interfaz grafica animada millergameapk_hub.
+# Si no, cae automaticamente al menu carbon/carmesi de dialog.
+# ==============================================================================
+if [ -f "$HUB_DIR/main.lua" ] && [ "${MG_TEXT_MODE:-0}" != "1" ]; then
+  if [ -d "/opt/system/Tools/PortMaster/" ]; then
+    controlfolder="/opt/system/Tools/PortMaster"
+  elif [ -d "/opt/tools/PortMaster/" ]; then
+    controlfolder="/opt/tools/PortMaster"
+  else
+    controlfolder="/roms/ports/PortMaster"
+  fi
+  [ -f "$controlfolder/control.txt" ] && source "$controlfolder/control.txt"
+  type get_controls >/dev/null 2>&1 && get_controls
+  [ -n "${CFW_NAME:-}" ] && [ -f "$controlfolder/mod_${CFW_NAME}.txt" ] && source "$controlfolder/mod_${CFW_NAME}.txt"
+
+  export MG_SYS_DIR="$SYS_DIR"
+  export MG_ROMS_DIR="/roms"
+  export LOVE_GRAPHICS_USE_OPENGLES=1
+  export SDL_GAMECONTROLLERCONFIG="${sdl_controllerconfig:-$SDL_GAMECONTROLLERCONFIG}"
+
+  LOVE_BIN=""
+  LOVE_LIBS=""
+  for cand in "/roms/ports/r36sportsbrstore" "/roms/ports/portversehub"; do
+    if [ -f "$cand/bin/love" ] && [ -d "$cand/libs" ]; then
+      chmod +x "$cand/bin/love" 2>/dev/null || true
+      LOVE_BIN="$cand/bin/love"
+      LOVE_LIBS="$cand/libs"
+      break
+    fi
+  done
+
+  if [ -n "$LOVE_BIN" ]; then
+    LD_LIBRARY_PATH="$LOVE_LIBS:${LD_LIBRARY_PATH:-}" "$LOVE_BIN" "$HUB_DIR" >/tmp/millergameapk_hub.log 2>&1
+    type pm_finish >/dev/null 2>&1 && pm_finish
+    exit 0
+  elif command -v love >/dev/null 2>&1; then
+    love "$HUB_DIR" >/tmp/millergameapk_hub.log 2>&1
+    type pm_finish >/dev/null 2>&1 && pm_finish
+    exit 0
+  fi
+fi
 
 export TERM=linux
 if [ -f "$SYS_DIR/millergameapk_dialogrc" ]; then

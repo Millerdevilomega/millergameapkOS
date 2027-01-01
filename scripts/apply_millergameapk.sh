@@ -105,5 +105,29 @@ if [ -f "$EMU_SH" ]; then
   bash "$EMU_SH" apply_profiles || true
 fi
 
+# 7. Registrar apartado principal "MILLERGAMEAPK OS" al inicio de es_systems.cfg (carrusel principal)
+ES_SYS_CFG="/etc/emulationstation/es_systems.cfg"
+if [ -f "$ES_SYS_CFG" ] && ! grep -q "<name>millergameapk</name>" "$ES_SYS_CFG"; then
+  cp -n "$ES_SYS_CFG" "${ES_SYS_CFG}.bak" 2>/dev/null || true
+  python3 -c '
+p = "/etc/emulationstation/es_systems.cfg"
+txt = open(p, "r", encoding="utf-8", errors="ignore").read()
+block = """  <system>
+    <name>millergameapk</name>
+    <fullname>MILLERGAMEAPK OS</fullname>
+    <path>/roms/millergameapk</path>
+    <extension>.sh .SH</extension>
+    <command>sudo chmod 666 /dev/tty1; bash %ROM%</command>
+    <platform>millergameapk</platform>
+    <theme>millergameapk</theme>
+  </system>
+"""
+if "<systemList>" in txt and "<name>millergameapk</name>" not in txt:
+    txt = txt.replace("<systemList>", "<systemList>\n" + block, 1)
+    open(p, "w", encoding="utf-8").write(txt)
+' 2>/dev/null || true
+  echo "[OK] Apartado principal MILLERGAMEAPK OS registrado al inicio del menu."
+fi
+
 sync
 echo "[OK] Sistema MILLERGAMEAPK configurado."

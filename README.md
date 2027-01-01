@@ -24,6 +24,10 @@
 
 ## Vistas previas del sistema
 
+| HUB PRO 60 FPS (`Rendimiento`) | HUB PRO 60 FPS (`Marca y Atajos`) |
+| :---: | :---: |
+| <img src="assets/hub_pro_tab1.png" width="380"> | <img src="assets/hub_pro_tab5.png" width="380"> |
+
 | Menú de consolas (`es-theme-millergameapk`) | 3 Tiendas de Ports en español |
 | :---: | :---: |
 | <img src="assets/preview_menu.jpg" width="380"> | <img src="assets/preview_stores.jpg" width="380"> |
