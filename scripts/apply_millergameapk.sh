@@ -17,7 +17,9 @@ hostname MILLERGAMEAPK 2>/dev/null || true
 
 cat << 'EOF' > /etc/motd
 ==========================================
-      MILLERGAMEAPK OS - R36S Edition
+      millergameapkOS - R36S Edition
+  TikTok: https://www.tiktok.com/@millergameapk
+  GitHub: github.com/Millerdevilomega/millergameapkOS
 ==========================================
 EOF
 

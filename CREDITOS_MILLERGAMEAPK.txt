@@ -1,0 +1,17 @@
+================================================================
+            millergameapkOS v2.0 — SISTEMA OFICIAL
+================================================================
+
+Creado y personalizado por: MILLERGAMEAPK
+
+REDES Y CANALES OFICIALES:
+  * TikTok:  https://www.tiktok.com/@millergameapk
+  * GitHub:  https://github.com/Millerdevilomega/millergameapkOS
+
+AVISO AL USUARIO:
+Este sistema es 100% GRATUITO. Si compraste una consola con este
+sistema o lo descargaste desde otro sitio, verifica siempre la
+version oficial y actualizaciones gratis en las redes de arriba.
+
+Base open-source: ArkOS / dArkOSen + PortMaster + EmulationStation.
+================================================================

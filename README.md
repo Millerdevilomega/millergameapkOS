@@ -81,8 +81,10 @@ Get-FileHash millergameapkOS_v1.0.7z.* -Algorithm SHA256
 
 ---
 
-## Créditos y agradecimientos
+## Créditos, Licencia y Redes Oficiales
 
 - **Autor y personalización:** **MILLERGAMEAPK**
-- **Base del sistema:** **ArkOS** / **dArkOSen** (proyecto open-source de la comunidad)
-- **Ecosistema de Ports:** **PortMaster**, **Portverse Hub**, **OldBits Hub**, **R36S Ports Store** y **EmulationStation**.
+- **TikTok oficial:** [https://www.tiktok.com/@millergameapk](https://www.tiktok.com/@millergameapk)
+- **GitHub oficial:** [https://github.com/Millerdevilomega/millergameapkOS](https://github.com/Millerdevilomega/millergameapkOS)
+- **Licencia:** Consulta [`LICENSE`](LICENSE) (atribución obligatoria a **MILLERGAMEAPK**; el sistema es 100% gratuito).
+- **Base open-source:** **ArkOS** / **dArkOSen**, **PortMaster**, **Portverse Hub**, **OldBits Hub**, **R36S Ports Store** y **EmulationStation**.

@@ -1,0 +1,19 @@
+MILLERGAMEAPK OS — Aviso de Autoría y Licencia
+Copyright (c) 2026 MILLERGAMEAPK (https://www.tiktok.com/@millergameapk)
+
+1. Scripts y Herramientas Propias (scripts/, Centro de Control, Motor de Rendimiento, Doctor, Actualizador):
+   Se distribuyen bajo licencia MIT con atribución obligatoria a MILLERGAMEAPK.
+   Se permite su uso y estudio siempre que se mantenga este aviso de copyright y
+   los créditos oficiales de autoría:
+   - TikTok: https://www.tiktok.com/@millergameapk
+   - GitHub: https://github.com/Millerdevilomega/millergameapkOS
+
+2. Identidad Visual, Emblema "MG", Pantallas (logo.bmp, loading.mp4, shutdown.jpg,
+   low_battery.bmp) y Tema "es-theme-millergameapk":
+   Todos los diseños originales pertenecen a MILLERGAMEAPK (CC BY-NC-ND 4.0).
+   NO se autoriza su redistribución comercial ni la eliminación de firmas/créditos
+   de autoría para resubirlo como proyecto propio.
+
+3. Componentes de Terceros (Open Source):
+   millergameapkOS se construye sobre ArkOS / dArkOSen, EmulationStation, RetroArch
+   y PortMaster, cada uno regido por sus respectivas licencias open-source.

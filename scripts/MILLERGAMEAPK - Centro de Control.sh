@@ -71,10 +71,35 @@ toggle_bgmusic() {
   fi
 }
 
+verify_authenticity() {
+  local sha_file="$SYS_DIR/OFFICIAL_SHA256.txt"
+  local status="NO VERIFICADO (falta OFFICIAL_SHA256.txt)"
+  if [ -f "$sha_file" ]; then
+    if (cd "$SYS_DIR" && sha256sum -c "$sha_file" >/dev/null 2>&1); then
+      status="OFICIAL VERIFICADO (archivos 100% originales)"
+    else
+      status="MODIFICADO (algun script fue alterado por terceros)"
+    fi
+  fi
+  $DIALOG --title "Acerca de millergameapkOS v2.0" --msgbox \
+"Sistema oficial creado por: MILLERGAMEAPK
+
+TikTok oficial:
+  https://www.tiktok.com/@millergameapk
+
+GitHub oficial (descargas y OTA gratis):
+  github.com/Millerdevilomega/millergameapkOS
+
+Estado de autenticidad (SHA-256):
+  $status
+
+Base open-source: ArkOS / dArkOSen" 17 58
+}
+
 while true; do
-  CHOICE=$($DIALOG --clear --backtitle "millergameapkOS v2.0 - Centro de Control R36S" \
+  CHOICE=$($DIALOG --clear --backtitle "millergameapkOS v2.0 — TikTok: @millergameapk" \
     --title " CENTRO DE CONTROL MILLERGAMEAPK OS v2.0 " \
-    --menu "Usa la cruceta y A para elegir una opcion:" 22 62 16 \
+    --menu "Usa la cruceta y A para elegir una opcion:" 22 62 17 \
     "1" "Modo TURBO PORTS (CPU+GPU+DMC al maximo + ZRAM)" \
     "2" "Modo EQUILIBRADO (Bateria y temperatura fresca)" \
     "3" "Actualizar millergameapkOS (OTA GitHub / Offline)" \
@@ -90,7 +115,8 @@ while true; do
     "13" "Limpieza Rapida de Basura y Caches" \
     "14" "Limpieza Profunda del Sistema (Conserva Espanol)" \
     "15" "Probador de Joysticks (Analog Tester)" \
-    "16" "Reiniciar EmulationStation" \
+    "16" "Acerca de / Redes Oficiales y Autenticidad" \
+    "17" "Reiniciar EmulationStation" \
     "0" "Salir al Menu Principal" \
     3>&1 1>&2 2>&3)
 
@@ -165,7 +191,8 @@ while true; do
         $DIALOG --msgbox "No se encontro R36S_Analog_Tester.sh en ports." 6 52
       fi
       ;;
-    16)
+    16) verify_authenticity ;;
+    17)
       $DIALOG --infobox "Reiniciando EmulationStation..." 4 40
       sleep 1
       sudo systemctl restart emulationstation 2>/dev/null || killall emulationstation 2>/dev/null
