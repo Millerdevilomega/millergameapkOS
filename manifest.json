@@ -2,6 +2,6 @@
   "version": "2.0.0",
   "release_tag": "v2.0",
   "url": "https://github.com/Millerdevilomega/millergameapkOS/releases/download/v2.0/millergameapkOS_update_v2.0.0.tar.gz",
-  "sha256": "ab854bcd58c4e77d366c0e3d466f998bc3c1e64b84492848ddd4f97496449886",
+  "sha256": "9ade48bd4d8b9741a492727c0d529dbdfd23c5af6361c6771792074dddfc7029",
   "notes": "millergameapkOS v2.0: Menus propios carbon/carmesi (DIALOGRC + ES), Modo Turbo Ports + ZRAM zstd 640MB, perfiles RK3326, Moonlight New, USB-Tethering+NTP, Doctor SD, Restaurador sin borrar partidas y Actualizador OTA/Offline."
 }
