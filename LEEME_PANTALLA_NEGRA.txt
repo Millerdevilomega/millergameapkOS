@@ -1,0 +1,22 @@
+================================================================
+   millergameapkOS v2.0 — GUIA RAPIDA ANTI-PANTALLA NEGRA (R36S)
+================================================================
+
+Si al encender tu consola la pantalla se queda en NEGRO, BLANCO
+o con rayas de colores, NO esta danada: solo necesita elegir el
+archivo de pantalla (DTB) de tu modelo exacto.
+
+SOLUCION EN 30 SEGUNDOS:
+1. Apaga la consola y vuelve a conectar la microSD a tu PC.
+2. Abre esta carpeta (BOOT) y ejecuta:
+     - Windows:  SELECT MODEL.bat
+     - macOS:    SELECT MODEL MAC_OSX.sh
+     - Android:  DTB SELECTOR.apk
+3. Selecciona tu modelo de consola o prueba otra variante de panel
+   (por ejemplo: R36S Panel 4, R36S V21/V22, Clon V12, G80C/G80CA
+   o SoySauce Y3506).
+4. Expulsa la microSD de forma segura e insertala en tu consola.
+
+Soporte y actualizaciones oficiales:
+https://github.com/Millerdevilomega/millergameapkOS
+================================================================
